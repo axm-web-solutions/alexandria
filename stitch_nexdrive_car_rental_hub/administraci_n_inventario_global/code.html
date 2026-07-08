@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Inventario - Alexandria Drive</title>
+<!-- Tailwind CSS Config & Script -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#6d5e00",
+                      "primary": "#094cb2",
+                      "inverse-primary": "#b1c5ff",
+                      "surface-container": "#efedee",
+                      "surface-container-high": "#e9e8e9",
+                      "inverse-on-surface": "#f2f0f1",
+                      "background": "#faf9fa",
+                      "on-background": "#1b1c1d",
+                      "surface-container-low": "#f5f3f4",
+                      "secondary-container": "#dfe3e8",
+                      "on-secondary-container": "#606569",
+                      "primary-fixed": "#d9e2ff",
+                      "on-error-container": "#93000a",
+                      "primary-container": "#3366cc",
+                      "on-secondary-fixed": "#171c20",
+                      "on-tertiary-fixed-variant": "#524600",
+                      "on-primary-container": "#e7ebff",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#dbdadb",
+                      "on-tertiary-fixed": "#211b00",
+                      "secondary-fixed-dim": "#c2c7cc",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#bfab49",
+                      "outline-variant": "#c3c6d5",
+                      "on-primary-fixed-variant": "#00419d",
+                      "outline": "#737784",
+                      "on-primary-fixed": "#001946",
+                      "on-secondary-fixed-variant": "#42474b",
+                      "error-container": "#ffdad6",
+                      "secondary": "#5a5f63",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#2259bf",
+                      "on-surface": "#1b1c1d",
+                      "inverse-surface": "#303031",
+                      "surface-bright": "#faf9fa",
+                      "tertiary-fixed-dim": "#dcc661",
+                      "primary-fixed-dim": "#b1c5ff",
+                      "tertiary-fixed": "#f9e37a",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#434653",
+                      "surface-variant": "#e3e2e3",
+                      "surface": "#faf9fa",
+                      "secondary-fixed": "#dfe3e8",
+                      "surface-container-highest": "#e3e2e3",
+                      "on-tertiary-container": "#4a3f00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Noto Serif", "serif"],
+                      "display": ["Noto Serif", "serif"],
+                      "body": ["Inter", "sans-serif"],
+                      "label": ["Public Sans", "sans-serif"]
+              }
+          }
+          }
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Public+Sans:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom Scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface');
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant');
+            border-radius: theme('borderRadius.full');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline-variant');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Mandatory Structural Command: style_shell_layout, style_component_shape) -->
+<nav class="h-screen w-72 left-0 top-0 fixed bg-surface-container-low dark:bg-surface-dim flex flex-col h-full py-8 space-y-2 z-40 hidden md:flex">
+<!-- Header -->
+<div class="px-8 mb-8 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-4 bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant">account_circle</span>
+</div>
+<h1 class="font-headline text-lg font-black text-on-surface">Fleet Control</h1>
+<p class="font-label text-xs font-semibold text-on-surface-variant/70 mt-1 uppercase tracking-widest">Global Operations</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto w-full">
+<!-- Dashboard -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label text-xs font-semibold tracking-wider uppercase">Dashboard</span>
+</a>
+<!-- Inventory (Active state logic: Intent matches "Inventory Management") -->
+<a class="bg-primary-container text-on-primary-container rounded-full mx-4 px-6 py-3 flex items-center gap-3 opacity-80 mt-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<span class="font-label text-xs font-semibold tracking-wider uppercase">Inventory</span>
+</a>
+<!-- Rentals -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200 mt-2" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label text-xs font-semibold tracking-wider uppercase">Rentals</span>
+</a>
+<!-- Analytics -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200 mt-2" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label text-xs font-semibold tracking-wider uppercase">Analytics</span>
+</a>
+<!-- Settings -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200 mt-2" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label text-xs font-semibold tracking-wider uppercase">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="px-6 mt-auto pt-8">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-semibold uppercase tracking-widest py-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add New Vehicle
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-72 flex flex-col min-h-screen bg-surface">
+<!-- Top App Bar (Mobile & Supplemental Web) -->
+<header class="bg-surface-container-lowest/80 dark:bg-surface-container-lowest/80 backdrop-blur-xl docked full-width top-0 sticky shadow-[0_40px_60px_-15px_rgba(27,28,29,0.06)] z-30">
+<div class="flex justify-between items-center px-6 md:px-12 py-6 w-full max-w-[1920px] mx-auto">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline text-2xl font-bold italic text-primary dark:text-inverse-primary">Alexandria Drive</span>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search -->
+<div class="hidden lg:flex relative bg-surface-container-low rounded-full px-4 py-2 items-center group focus-within:ring-1 focus-within:ring-primary focus-within:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body text-on-surface placeholder:text-on-surface-variant/50 w-64 ml-2" placeholder="Buscar vehículo..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors hover:scale-95 duration-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors hover:scale-95 duration-300 md:hidden">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 p-6 md:p-12 max-w-[1920px] mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-tertiary mb-2 font-semibold">Operaciones Globales</p>
+<h2 class="font-headline text-4xl md:text-5xl text-on-surface leading-tight font-normal">Inventario de Flota</h2>
+<p class="font-body text-on-surface-variant mt-3 max-w-2xl leading-relaxed">Gestión detallada del catálogo de vehículos de lujo. Monitoreo en tiempo real de disponibilidad, mantenimiento y despliegue global.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 rounded-lg font-label text-xs font-semibold uppercase tracking-wider text-on-surface bg-surface-container-high hover:bg-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filtros
+                    </button>
+<button class="px-5 py-2.5 rounded-lg font-label text-xs font-semibold uppercase tracking-wider text-on-surface bg-surface-container-high hover:bg-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Exportar
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Summary Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Flota Total</span>
+<span class="material-symbols-outlined text-outline">directions_car</span>
+</div>
+<div>
+<span class="font-headline text-4xl text-on-surface">142</span>
+<span class="font-body text-sm text-on-surface-variant ml-2">+3 este mes</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Disponibles</span>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<div>
+<span class="font-headline text-4xl text-on-surface">89</span>
+<span class="font-body text-sm text-on-surface-variant ml-2">62% de la flota</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold">En Mantenimiento</span>
+<span class="material-symbols-outlined text-tertiary">build</span>
+</div>
+<div>
+<span class="font-headline text-4xl text-on-surface">12</span>
+<span class="font-body text-sm text-tertiary ml-2">Atención requerida</span>
+</div>
+</div>
+</div>
+<!-- Data Grid (High-Density Elegant Table Alternative) -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden">
+<!-- Header -->
+<div class="grid grid-cols-12 gap-4 p-6 bg-surface-container-low border-b border-outline-variant/15 font-label text-xs font-semibold uppercase tracking-widest text-on-surface-variant">
+<div class="col-span-4 md:col-span-3">Vehículo</div>
+<div class="col-span-4 md:col-span-2">Estado</div>
+<div class="col-span-4 md:col-span-2 hidden md:block">Ubicación</div>
+<div class="col-span-3 hidden lg:block">Último Servicio</div>
+<div class="col-span-4 md:col-span-2 text-right">Acciones</div>
+</div>
+<!-- Row 1 -->
+<div class="grid grid-cols-12 gap-4 p-6 items-center hover:bg-surface-container transition-colors group">
+<div class="col-span-4 md:col-span-3 flex items-center gap-4">
+<div class="w-16 h-10 rounded bg-surface-variant overflow-hidden hidden sm:block">
+<img class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-500" data-alt="A sleek, metallic silver high-end luxury sports car parked in a pristine, brilliantly lit minimal garage. The lighting is pure white studio softbox, casting precise, glossy reflections on the flawless bodywork. The background is a stark, smooth light-grey concrete to emphasize the car's dynamic profile. Clean, modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlpMIGNFuP6ayvUNLZaQxX2GZKXZes_V5uEHzD4awNuLsk9sT8y90iwKZYFKVnWq62yvQwYVKYtpKSrUxAMpLK4SSZ0dsGkEcIfJGqy-v3B9pqhJR2CNn9ELYhwbdJUfmqBQdGxuiJ_08flJ6gvWhZgbJEha5hmUZrzf2EQckyvCqz9bwuoWLcAMoEoa7bY2UYWGRJppAaw05BQHUzF5ROjBPtDSBPkOYMKxHx34LLNB1csNrfRkhP7g"/>
+</div>
+<div>
+<div class="font-headline font-bold text-on-surface">Aston Martin DB11</div>
+<div class="font-body text-xs text-on-surface-variant mt-1">VIN: ...8X92 • V12 Volante</div>
+</div>
+</div>
+<div class="col-span-4 md:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface font-label text-[10px] font-semibold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            Disponible
+                        </span>
+</div>
+<div class="col-span-4 md:col-span-2 hidden md:flex items-center gap-2 font-body text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                        Mónaco Hub
+                    </div>
+<div class="col-span-3 hidden lg:flex flex-col font-body text-sm text-on-surface-variant">
+<span>12 Oct 2023</span>
+<span class="text-xs text-outline">Inspección Nivel A</span>
+</div>
+<div class="col-span-4 md:col-span-2 flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-lg hover:bg-surface-container-high transition-colors" title="Editar Detalles">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error rounded-lg hover:bg-error-container/50 transition-colors" title="Retirar de Flota">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-4 p-6 items-center hover:bg-surface-container transition-colors group border-t border-outline-variant/15">
+<div class="col-span-4 md:col-span-3 flex items-center gap-4">
+<div class="w-16 h-10 rounded bg-surface-variant overflow-hidden hidden sm:block">
+<img class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-500" data-alt="A pristine white luxury SUV shown in a bright, modern architectural setting. Soft natural daylight filters through large glass windows, highlighting the clean geometric lines of the vehicle. The environment is airy, spacious, and upscale, featuring pale sandstone and minimalist white pillars. Highly detailed, high-key editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsy0j6KhyqXGXLwHhIG5maah1q7JYxjIUp_q61m8BsoKtD2HDUzutO6NCNnp9JaLfdBh866FhKj58JciFoUprQyk8DBtkAazYuTb3v6pGZf1FowgTiDE2Vn6FWPt9JdmizSN80Nl1yNBcyRFDZmhD_C0Ah7foPLQtQjktI9-AOO4lYkEJh3vRzQIpjai4uKEMLgBA8zNacSwlWkqcph0h_SCdKk31dSP2_zH4IS-IXVJbz5x6LrIbFUA"/>
+</div>
+<div>
+<div class="font-headline font-bold text-on-surface">Range Rover SV</div>
+<div class="font-body text-xs text-on-surface-variant mt-1">VIN: ...4B71 • Autobiography</div>
+</div>
+</div>
+<div class="col-span-4 md:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface font-label text-[10px] font-semibold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                            Alquilado
+                        </span>
+</div>
+<div class="col-span-4 md:col-span-2 hidden md:flex items-center gap-2 font-body text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                        Ginebra (En tránsito)
+                    </div>
+<div class="col-span-3 hidden lg:flex flex-col font-body text-sm text-on-surface-variant">
+<span>28 Sep 2023</span>
+<span class="text-xs text-outline">Limpieza Detallada</span>
+</div>
+<div class="col-span-4 md:col-span-2 flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-lg hover:bg-surface-container-high transition-colors" title="Editar Detalles">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error rounded-lg hover:bg-error-container/50 transition-colors" title="Retirar de Flota">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 gap-4 p-6 items-center hover:bg-surface-container transition-colors group border-t border-outline-variant/15">
+<div class="col-span-4 md:col-span-3 flex items-center gap-4">
+<div class="w-16 h-10 rounded bg-surface-variant overflow-hidden hidden sm:block">
+<img class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-500" data-alt="A classic dark emerald green vintage luxury coupe parked inside a pristine, white clinical workshop setting. Intense, bright overhead lighting showcases the flawless paintwork and polished chrome details. The floor is seamless light grey epoxy. The mood is precise, archival, and meticulously curated. High-end automotive studio photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7b5S9nMYSy8VyJJcHMJyM6DIecFzIqYACsqtIfrZvHzXzAnSN4Fl6ymPzcj568IUHOUHJ0Nx0j9MkAppIG4eAhswQlGEvW2i0UCQd7QdueYUIHV-xe1uU60BYmL6avM0G6CzwmF6LdtT-k_ANjuPqSjvpYluFR1mwqZNir_Zm4pX0B9CiMAffRDBwwQ6rvPpeNTHBeYR8V1-_H_ZasllTNaIJeFQq1aztGCa1ZLm1Qe9I6k8-nzCBaQ"/>
+</div>
+<div>
+<div class="font-headline font-bold text-on-surface">Bentley Continental GT</div>
+<div class="font-body text-xs text-on-surface-variant mt-1">VIN: ...9C22 • Mulliner</div>
+</div>
+</div>
+<div class="col-span-4 md:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label text-[10px] font-semibold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                            Mantenimiento
+                        </span>
+</div>
+<div class="col-span-4 md:col-span-2 hidden md:flex items-center gap-2 font-body text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                        Londres Taller Central
+                    </div>
+<div class="col-span-3 hidden lg:flex flex-col font-body text-sm text-on-surface-variant">
+<span class="text-tertiary font-medium">En Progreso</span>
+<span class="text-xs text-outline">Revisión de Transmisión</span>
+</div>
+<div class="col-span-4 md:col-span-2 flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-lg hover:bg-surface-container-high transition-colors" title="Editar Detalles">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error rounded-lg hover:bg-error-container/50 transition-colors" title="Retirar de Flota">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+</button>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-12 gap-4 p-6 items-center hover:bg-surface-container transition-colors group border-t border-outline-variant/15">
+<div class="col-span-4 md:col-span-3 flex items-center gap-4">
+<div class="w-16 h-10 rounded bg-surface-variant overflow-hidden hidden sm:block">
+<img class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-500" data-alt="A sleek black high-performance electric sedan displayed in a minimalist white gallery space. The environment features soft, diffused light-mode illumination, casting very faint, elegant shadows on a pristine polished floor. The aesthetic is futuristic yet deeply refined and luxurious, with strong emphasis on the vehicle's aerodynamic silhouette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpACuELgMNoHO7cVl_w8DWHZewbEIqCI5gPasfb9ITWlBwcvtnrTNaTxPSzUKDIACKekaF1uuoL9rD3B_KxkdRwp6_RZBKSlL-wCPlJVQhGC4gEXOmDx7glrvogDGKJjpgje3DRV_T70GLUCI0rp2c3-IMpcqQg1TY4fwjZrwnb1W49KFW-i46imwoiKptJUT__Ff8aIMgF30Bj94CGDwrEf0JarJccf-j7o2PAQ9llc0-tS9IMFM4jA"/>
+</div>
+<div>
+<div class="font-headline font-bold text-on-surface">Porsche Taycan Turbo</div>
+<div class="font-body text-xs text-on-surface-variant mt-1">VIN: ...2E45 • EV Performance</div>
+</div>
+</div>
+<div class="col-span-4 md:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface font-label text-[10px] font-semibold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            Disponible
+                        </span>
+</div>
+<div class="col-span-4 md:col-span-2 hidden md:flex items-center gap-2 font-body text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                        Zúrich Boutique
+                    </div>
+<div class="col-span-3 hidden lg:flex flex-col font-body text-sm text-on-surface-variant">
+<span>05 Nov 2023</span>
+<span class="text-xs text-outline">Diagnóstico Sistema Eléctrico</span>
+</div>
+<div class="col-span-4 md:col-span-2 flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-lg hover:bg-surface-container-high transition-colors" title="Editar Detalles">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error rounded-lg hover:bg-error-container/50 transition-colors" title="Retirar de Flota">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination (Elegant text-based) -->
+<div class="flex justify-between items-center mt-8 px-2">
+<span class="font-body text-sm text-on-surface-variant">Mostrando 1-4 de 142 vehículos</span>
+<div class="flex gap-4">
+<button class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span> Anterior
+                    </button>
+<button class="font-label text-xs uppercase tracking-widest text-primary hover:text-primary-fixed transition-colors flex items-center gap-1">
+                        Siguiente <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-dim dark:bg-surface-container-lowest flex flex-col items-center gap-6 px-8 border-t border-outline-variant/15 mt-auto">
+<div class="font-headline text-xl text-primary">Alexandria Drive</div>
+<div class="flex gap-6">
+<a class="font-body text-sm italic text-on-surface-variant hover:text-primary transition-colors duration-300 hover:opacity-80 hover:underline" href="#">Terms of Service</a>
+<a class="font-body text-sm italic text-on-surface-variant hover:text-primary transition-colors duration-300 hover:opacity-80 hover:underline" href="#">Privacy Policy</a>
+<a class="font-body text-sm italic text-on-surface-variant hover:text-primary transition-colors duration-300 hover:opacity-80 hover:underline" href="#">Archival Records</a>
+</div>
+<div class="font-body text-sm italic text-on-surface-variant">© 2024 Alexandria Drive. The Digital Curator of Premium Motion.</div>
+</footer>
+</main>
+</body></html>

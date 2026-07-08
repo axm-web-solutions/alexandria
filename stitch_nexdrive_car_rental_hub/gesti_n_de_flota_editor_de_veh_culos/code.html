@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Vehicle | Alexandria Drive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#094cb2",
+                        "on-primary-fixed": "#001946",
+                        "surface-tint": "#2259bf",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#211b00",
+                        "outline": "#737784",
+                        "on-surface-variant": "#434653",
+                        "on-secondary-container": "#606569",
+                        "surface-container-low": "#f5f3f4",
+                        "primary-container": "#3366cc",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#faf9fa",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "inverse-on-surface": "#f2f0f1",
+                        "outline-variant": "#c3c6d5",
+                        "on-background": "#1b1c1d",
+                        "surface-container-high": "#e9e8e9",
+                        "surface-variant": "#e3e2e3",
+                        "tertiary-fixed-dim": "#dcc661",
+                        "on-primary": "#ffffff",
+                        "surface": "#faf9fa",
+                        "tertiary-container": "#bfab49",
+                        "inverse-primary": "#b1c5ff",
+                        "on-tertiary-container": "#4a3f00",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-dim": "#dbdadb",
+                        "on-primary-container": "#e7ebff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e3e2e3",
+                        "secondary": "#5a5f63",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1c1d",
+                        "surface-container": "#efedee",
+                        "secondary-fixed": "#dfe3e8",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c2c7cc",
+                        "tertiary-fixed": "#f9e37a",
+                        "error-container": "#ffdad6",
+                        "background": "#faf9fa",
+                        "on-primary-fixed-variant": "#00419d",
+                        "on-tertiary-fixed-variant": "#524600",
+                        "tertiary": "#6d5e00",
+                        "inverse-surface": "#303031",
+                        "secondary-container": "#dfe3e8",
+                        "on-secondary-fixed-variant": "#42474b",
+                        "on-secondary-fixed": "#171c20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Noto Serif", "serif"],
+                        "display": ["Noto Serif", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    },
+                    "fontSize": {}
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Noto+Serif:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #faf9fa; color: #1b1c1d; }
+        .font-headline { font-family: 'Noto Serif', serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+        .font-label { font-family: 'Public Sans', sans-serif; }
+        
+        /* Ghost borders */
+        .input-ghost { border: 1px solid rgba(195, 198, 213, 0.15); transition: border-color 0.2s; }
+        .input-ghost:focus-within { border-color: #094cb2; outline: none; box-shadow: none; }
+        
+        /* Elevation through tones */
+        .surface-shift-1 { background-color: #ffffff; }
+        .surface-shift-2 { background-color: #f5f3f4; }
+        .surface-shift-3 { background-color: #e9e8e9; }
+        
+        /* Modals */
+        .modal-shadow { box-shadow: 0 24px 40px -10px rgba(27, 28, 29, 0.06); }
+        
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e3e2e3; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c3c6d5; }
+    </style>
+</head>
+<body class="flex bg-background min-h-screen text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (from JSON) -->
+<nav class="hidden md:flex flex-col h-screen w-72 left-0 top-0 fixed bg-surface-container-low py-8 space-y-2 z-40 border-r border-outline-variant/15">
+<div class="px-8 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+<img class="object-cover w-full h-full" data-alt="A sophisticated, high-contrast, black and white professional headshot of an administrative executive. The lighting is dramatic yet flattering, emphasizing a serious, competent demeanor. The background is a pure, minimalist white, creating a high-key editorial look consistent with a luxury automotive curator brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcjtKlOoBei29ehc9LYaArsom5dHdJhb0KVVXKQ9eAlbE35MBMwIJa-glqO_SlqotOJsUpjGQcaH7meOLrBdaM7OFfEWXUMq6RmlEJXwC-7uqchlJAY96fiD40IEioKQq6HSBv7X8YTV7ISlMi9_O4FwSEmY4GsK6XpyH_yW8wdEr6AVsfkzp1SZRkz1Wt6hvyudzooBb4UrIfCwiyTQVm7_1Sx8lcVPozgtW-DJ_gHoXASwbfuhHasA"/>
+</div>
+<div>
+<h1 class="font-headline text-lg font-black text-on-surface">Fleet Control</h1>
+<p class="font-label text-xs font-medium text-on-surface-variant">Global Operations</p>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="dashboard">dashboard</span>
+<span class="font-label text-xs font-semibold">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="directions_car">directions_car</span>
+<span class="font-label text-xs font-semibold">Inventory</span>
+</a>
+<a class="bg-primary-container text-on-primary-container rounded-full mx-4 px-6 py-3 flex items-center gap-3 opacity-80" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="add_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-label text-xs font-semibold">Add New Vehicle</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="receipt_long">receipt_long</span>
+<span class="font-label text-xs font-semibold">Rentals</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="query_stats">query_stats</span>
+<span class="font-label text-xs font-semibold">Analytics</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+<span class="font-label text-xs font-semibold">Settings</span>
+</a>
+</div>
+<div class="px-8 mt-auto">
+<button class="w-full py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full font-label text-xs font-semibold shadow-sm hover:opacity-90 transition-opacity">Add New Vehicle</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-72 flex flex-col min-h-screen bg-surface relative">
+<!-- Header -->
+<header class="px-8 py-10 md:py-16 sticky top-0 bg-surface/90 backdrop-blur-md z-30">
+<div class="max-w-4xl mx-auto flex justify-between items-end">
+<div>
+<h2 class="font-headline text-3xl md:text-5xl text-on-surface tracking-tight mb-2">Curate Acquisition</h2>
+<p class="font-body text-on-surface-variant text-sm md:text-base max-w-lg">Catalog a new addition to the active fleet. Ensure all metadata is accurate for archival and operational tracking.</p>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-primary font-label text-xs font-semibold hover:bg-surface-variant transition-colors">Save Draft</button>
+<button class="px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">publish</span>
+                        Publish to Fleet
+                     </button>
+</div>
+</div>
+</header>
+<!-- Form Layout (Bento Grid inspired) -->
+<div class="px-4 md:px-8 pb-20 flex-1 max-w-4xl mx-auto w-full relative z-10">
+<form class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Section: Media Uploader -->
+<div class="md:col-span-12 surface-shift-1 rounded-xl p-8 modal-shadow flex flex-col gap-6">
+<div>
+<h3 class="font-headline text-xl text-on-surface">Visual Documentation</h3>
+<p class="font-body text-xs text-on-surface-variant mt-1">High-resolution primary asset for display.</p>
+</div>
+<div class="border border-dashed border-outline-variant/30 rounded-lg h-64 flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-variant/20 transition-colors cursor-pointer group relative overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-50 group-hover:opacity-75 transition-opacity">
+<img class="object-cover w-full h-full" data-alt="A blurred, abstract background featuring sleek, reflective curves and metallic surfaces, suggestive of a high-end luxury vehicle in a studio environment. The color palette is cool greys and deep blues, creating a pristine, high-tech, and clinical aesthetic typical of premium automotive showrooms." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJIu6m6qMjnekq8N1TAP0HWe7cHoSU4Sq6S79RFC5YzzR5O4Kr52JCet7pFD8bxick0KhE_bzeVZVbF04c4CznBAcBKToZ3BhEgh-0W9TkeS0BcKOVJ-uCLb6eVpWeQnVzsuEe05MW1H0beUJqRcwyg0RR0Nt-BrfkqLt8NVCXR7-S1IZo027WYOAnG2614E_Jc4Pups1njl7FxmvtiY0ONzKQpJt1hZy0QEXbgClm0QjJhY-t8xcfMA"/>
+</div>
+<div class="z-10 flex flex-col items-center bg-surface/80 p-6 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined text-4xl text-primary mb-3">add_photo_alternate</span>
+<p class="font-label text-sm font-semibold text-on-surface mb-1">Upload Primary Image</p>
+<p class="font-body text-xs text-on-surface-variant text-center max-w-xs">Drag and drop or click to select. Ensure studio lighting context. Max 10MB.</p>
+</div>
+</div>
+</div>
+<!-- Section: Core Identity -->
+<div class="md:col-span-8 surface-shift-1 rounded-xl p-8 modal-shadow flex flex-col gap-6">
+<div>
+<h3 class="font-headline text-xl text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">fingerprint</span>
+                            Core Identity
+                        </h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface uppercase tracking-wider">Manufacturer</label>
+<div class="relative input-ghost rounded-lg bg-surface-container-lowest overflow-hidden">
+<input class="w-full bg-transparent border-none py-3 px-4 font-body text-sm text-on-surface focus:ring-0 placeholder-outline" placeholder="e.g., Porsche" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface uppercase tracking-wider">Model Designation</label>
+<div class="relative input-ghost rounded-lg bg-surface-container-lowest overflow-hidden">
+<input class="w-full bg-transparent border-none py-3 px-4 font-body text-sm text-on-surface focus:ring-0 placeholder-outline" placeholder="e.g., 911 GT3 RS" type="text"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface uppercase tracking-wider">Model Year</label>
+<div class="relative input-ghost rounded-lg bg-surface-container-lowest overflow-hidden">
+<input class="w-full bg-transparent border-none py-3 px-4 font-body text-sm text-on-surface focus:ring-0 placeholder-outline" placeholder="YYYY" type="text"/>
+</div>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface uppercase tracking-wider flex justify-between">
+                                Vehicle Identification (VIN)
+                                <span class="text-tertiary font-normal">Required</span>
+</label>
+<div class="relative input-ghost rounded-lg bg-surface-container-lowest overflow-hidden flex items-center pr-4">
+<input class="w-full bg-transparent border-none py-3 px-4 font-body text-sm text-on-surface focus:ring-0 placeholder-outline font-mono" placeholder="17-character sequence" type="text"/>
+<span class="material-symbols-outlined text-outline text-sm">barcode_scanner</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Operational Details -->
+<div class="md:col-span-4 surface-shift-1 rounded-xl p-8 modal-shadow flex flex-col gap-6">
+<div>
+<h3 class="font-headline text-xl text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">sell</span>
+                            Valuation
+                        </h3>
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface uppercase tracking-wider">Daily Rate (USD)</label>
+<div class="relative input-ghost rounded-lg bg-surface-container-lowest overflow-hidden flex items-center pl-4">
+<span class="font-label font-semibold text-on-surface-variant">$</span>
+<input class="w-full bg-transparent border-none py-3 px-2 font-body text-lg text-on-surface focus:ring-0 placeholder-outline" placeholder="1250" type="number"/>
+</div>
+</div>
+<div class="space-y-2 mt-auto">
+<label class="font-label text-xs font-semibold text-on-surface uppercase tracking-wider">Location Assignment</label>
+<div class="relative input-ghost rounded-lg bg-surface-container-lowest overflow-hidden">
+<select class="w-full bg-transparent border-none py-3 px-4 font-body text-sm text-on-surface focus:ring-0 appearance-none">
+<option>The Vault - Beverly Hills</option>
+<option>The Hangar - Miami</option>
+<option>The Reserve - Manhattan</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-3 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Section: Technical Specifications -->
+<div class="md:col-span-12 surface-shift-2 rounded-xl p-8 flex flex-col gap-6 relative overflow-hidden">
+<div class="absolute right-0 bottom-0 opacity-5 pointer-events-none transform translate-x-1/4 translate-y-1/4">
+<span class="material-symbols-outlined" data-icon="speed" style="font-size: 300px;">speed</span>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline text-xl text-on-surface">Performance Metrics</h3>
+<p class="font-body text-xs text-on-surface-variant mt-1">Key figures for client consultation.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface uppercase tracking-wider">0-60 MPH (Sec)</label>
+<div class="relative input-ghost rounded-lg bg-surface-container-lowest overflow-hidden flex items-center pr-4">
+<input class="w-full bg-transparent border-none py-3 px-4 font-body text-sm text-on-surface focus:ring-0 placeholder-outline" placeholder="2.8" step="0.1" type="number"/>
+<span class="font-label text-xs text-outline">s</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface uppercase tracking-wider">Top Speed</label>
+<div class="relative input-ghost rounded-lg bg-surface-container-lowest overflow-hidden flex items-center pr-4">
+<input class="w-full bg-transparent border-none py-3 px-4 font-body text-sm text-on-surface focus:ring-0 placeholder-outline" placeholder="198" type="number"/>
+<span class="font-label text-xs text-outline">mph</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface uppercase tracking-wider">Estimated Range</label>
+<div class="relative input-ghost rounded-lg bg-surface-container-lowest overflow-hidden flex items-center pr-4">
+<input class="w-full bg-transparent border-none py-3 px-4 font-body text-sm text-on-surface focus:ring-0 placeholder-outline" placeholder="320" type="number"/>
+<span class="font-label text-xs text-outline">mi</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Actions (Hidden on Desktop) -->
+<div class="md:hidden col-span-1 flex gap-4 mt-4">
+<button class="flex-1 py-4 rounded-lg bg-surface-container-high text-primary font-label text-sm font-semibold" type="button">Save Draft</button>
+<button class="flex-1 py-4 rounded-lg bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm font-semibold" type="button">Publish</button>
+</div>
+</form>
+</div>
+</main>
+</body></html>

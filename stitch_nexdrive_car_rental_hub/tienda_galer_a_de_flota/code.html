@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alexandria Drive - The Fleet</title>
+<!-- Google Fonts: Noto Serif (Headline), Inter (Body), Public Sans (Label) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e9e8e9",
+                        "on-primary-fixed-variant": "#00419d",
+                        "surface-variant": "#e3e2e3",
+                        "on-tertiary-fixed": "#211b00",
+                        "inverse-surface": "#303031",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#606569",
+                        "on-tertiary-container": "#4a3f00",
+                        "tertiary-fixed-dim": "#dcc661",
+                        "tertiary": "#6d5e00",
+                        "primary-container": "#3366cc",
+                        "on-surface": "#1b1c1d",
+                        "on-primary-fixed": "#001946",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "inverse-on-surface": "#f2f0f1",
+                        "surface-tint": "#2259bf",
+                        "surface-container-low": "#f5f3f4",
+                        "background": "#faf9fa",
+                        "surface-container-highest": "#e3e2e3",
+                        "primary-fixed": "#d9e2ff",
+                        "secondary-container": "#dfe3e8",
+                        "outline": "#737784",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#dfe3e8",
+                        "secondary": "#5a5f63",
+                        "on-secondary-fixed-variant": "#42474b",
+                        "tertiary-fixed": "#f9e37a",
+                        "tertiary-container": "#bfab49",
+                        "surface-container": "#efedee",
+                        "surface-dim": "#dbdadb",
+                        "on-surface-variant": "#434653",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c2c7cc",
+                        "on-background": "#1b1c1d",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c3c6d5",
+                        "surface-bright": "#faf9fa",
+                        "on-tertiary-fixed-variant": "#524600",
+                        "on-primary-container": "#e7ebff",
+                        "inverse-primary": "#b1c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#faf9fa",
+                        "on-secondary-fixed": "#171c20",
+                        "primary": "#094cb2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif", "serif"],
+                        "display": ["Noto Serif", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    },
+                    "animation": {
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    "keyframes": {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Base styles */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        /* Staggered animation delays for grid items */
+        .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+        .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+        .stagger-5 { animation-delay: 0.5s; opacity: 0; }
+        .stagger-6 { animation-delay: 0.6s; opacity: 0; }
+    </style>
+</head>
+<body class="font-body antialiased min-h-screen flex flex-col">
+<!-- TopNavBar Component -->
+<header class="bg-surface-container-lowest/80 dark:bg-surface-container-lowest/80 backdrop-blur-xl docked full-width top-0 sticky shadow-[0_40px_60px_-15px_rgba(27,28,29,0.06)] z-50">
+<div class="flex justify-between items-center px-12 py-6 w-full max-w-[1920px] mx-auto bg-surface-container-lowest dark:bg-surface-dim">
+<!-- Brand Logo -->
+<div class="font-headline text-2xl font-bold italic text-primary dark:text-inverse-primary">
+                Alexandria Drive
+            </div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex gap-8">
+<!-- Active Link (Gallery) -->
+<a class="font-label tracking-widest uppercase text-primary dark:text-inverse-primary border-b-2 border-primary pb-1 hover:text-primary dark:hover:text-inverse-primary transition-all duration-300" href="#">
+                    Gallery
+                </a>
+<!-- Inactive Links -->
+<a class="font-label tracking-widest uppercase text-on-surface-variant/70 dark:text-on-surface-variant hover:text-primary transition-colors hover:text-primary dark:hover:text-inverse-primary transition-all duration-300" href="#">
+                    My Rentals
+                </a>
+<a class="font-label tracking-widest uppercase text-on-surface-variant/70 dark:text-on-surface-variant hover:text-primary transition-colors hover:text-primary dark:hover:text-inverse-primary transition-all duration-300" href="#">
+                    Fleet Management
+                </a>
+</nav>
+<!-- Trailing Icons & Search (on_right logic implied by flex layout) -->
+<div class="flex items-center gap-6">
+<!-- Search Icon (implicit from 'search_bar: on_right' intent) -->
+<button class="text-primary dark:text-inverse-primary hover:scale-95 transition-transform text-on-surface-variant/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-primary dark:text-inverse-primary hover:scale-95 transition-transform text-on-surface-variant/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-primary dark:text-inverse-primary hover:scale-95 transition-transform text-on-surface-variant/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col">
+<!-- Hero Section -->
+<section class="px-6 md:px-12 pt-32 pb-16 max-w-[1920px] mx-auto text-center w-full">
+<h1 class="font-headline text-6xl md:text-8xl lg:text-9xl text-primary tracking-tighter leading-tight mb-8">
+                The Fleet
+            </h1>
+<p class="font-body text-xl md:text-2xl text-on-surface-variant max-w-3xl mx-auto font-light leading-relaxed">
+                A scholarly curation of premium motion. Explore our gallery of engineering excellence, designed for the discerning driver.
+            </p>
+</section>
+<!-- Filters Section -->
+<section class="px-6 md:px-12 py-8 max-w-[1920px] mx-auto w-full sticky top-[90px] z-40 bg-background/90 backdrop-blur-md">
+<div class="flex flex-col md:flex-row gap-6 items-center justify-between p-4 rounded-xl bg-surface-container-low shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+<!-- Category Pills -->
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-xs tracking-widest uppercase transition-transform hover:scale-105">
+                        All
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-surface text-on-surface font-label text-xs tracking-widest uppercase hover:bg-surface-container-high transition-colors shadow-sm">
+                        Luxury
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-surface text-on-surface font-label text-xs tracking-widest uppercase hover:bg-surface-container-high transition-colors shadow-sm">
+                        Sport
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-surface text-on-surface font-label text-xs tracking-widest uppercase hover:bg-surface-container-high transition-colors shadow-sm">
+                        SUV
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-surface text-on-surface font-label text-xs tracking-widest uppercase hover:bg-surface-container-high transition-colors shadow-sm">
+                        Electric
+                    </button>
+</div>
+<!-- Secondary Filters -->
+<div class="flex gap-4 w-full md:w-auto">
+<!-- Price Dropdown (Mock) -->
+<button class="flex-1 md:flex-none flex items-center justify-between gap-2 px-6 py-2.5 rounded-lg bg-surface text-on-surface font-label text-sm border border-outline-variant/15 hover:border-primary transition-colors">
+<span>Price Range</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<!-- Location Dropdown (Mock) -->
+<button class="flex-1 md:flex-none flex items-center justify-between gap-2 px-6 py-2.5 rounded-lg bg-surface text-on-surface font-label text-sm border border-outline-variant/15 hover:border-primary transition-colors">
+<span>Location</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Car Cards Grid Section -->
+<section class="px-6 md:px-12 py-12 max-w-[1920px] mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+<!-- Card 1 -->
+<article class="animate-fade-in-up stagger-1 group bg-surface-container-lowest rounded-xl flex flex-col relative transition-all duration-500 hover:-translate-y-2 border border-outline-variant/15 hover:border-primary/30 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_-10px_rgba(9,76,178,0.15)] overflow-hidden">
+<!-- Image Container -->
+<div class="h-64 md:h-72 w-full overflow-hidden relative bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="A pristine midnight blue Lucid Air Sapphire parked in front of a modern, minimalist concrete architectural structure at twilight. The scene is illuminated by soft, high-key ambient light that reflects beautifully off the car's metallic paint, creating a serene, highly polished, and premium editorial light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr8IJ3FXAP0Y3hkunUJ1YJWmmxB7PUOzwZ5xqmtFos8os-h1MeX7aFeNXhUCghLxpvWsZlwk-AtpXwpd0XgAjZRCtyyh4v1FcwahPuPdhvrvNU-aO6eZ8MNB2PIG0Ze4wxHMk3UQ0JBE6JOMjYLIRk_k1QoRp564exohRztfL9OiWq61ycxBXbl_crN-vSX1Er8NBRvDPgtE3Nn_IwxPICh6bb_4wcVpL1u519r1Jb1xAU5ByE6gO0rQ"/>
+<!-- Rating Badge -->
+<div class="absolute top-4 left-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label text-sm font-semibold text-on-surface">4.9</span>
+<span class="font-body text-xs text-on-surface-variant">/5.0</span>
+</div>
+<!-- Category Badge -->
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface">Electric</span>
+</div>
+</div>
+<!-- Content Container -->
+<div class="p-8 flex flex-col flex-grow bg-surface-container-lowest group-hover:bg-surface-bright transition-colors duration-300">
+<div class="mb-6">
+<h2 class="font-headline text-3xl text-primary mb-2 leading-tight">Lucid Air Sapphire</h2>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label text-sm">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Beverly Hills, CA</span>
+</div>
+</div>
+<!-- Specs Divider & Grid -->
+<div class="grid grid-cols-3 gap-4 mb-8 pt-6 border-t border-outline-variant/30">
+<div class="flex flex-col items-start">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Range</span>
+<span class="font-body text-lg font-semibold text-on-surface">427 mi</span>
+</div>
+<div class="flex flex-col items-start border-l border-outline-variant/30 pl-4">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Top Speed</span>
+<span class="font-body text-lg font-semibold text-on-surface">205 mph</span>
+</div>
+<div class="flex flex-col items-start border-l border-outline-variant/30 pl-4">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Seats</span>
+<span class="font-body text-lg font-semibold text-on-surface">5</span>
+</div>
+</div>
+<!-- CTA -->
+<div class="mt-auto">
+<button class="w-full py-4 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm uppercase tracking-widest hover:shadow-lg transition-all duration-300 group-hover:bg-primary-container">
+                            Reserve Now
+                        </button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="animate-fade-in-up stagger-2 group bg-surface-container-lowest rounded-xl flex flex-col relative transition-all duration-500 hover:-translate-y-2 border border-outline-variant/15 hover:border-primary/30 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_-10px_rgba(9,76,178,0.15)] overflow-hidden">
+<div class="h-64 md:h-72 w-full overflow-hidden relative bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="A sleek silver Porsche 911 GT3 touring resting elegantly on a wet, dark cobblestone street under the soft, diffused light of an overcast morning. The environment emphasizes a high-end, European editorial aesthetic with crisp, cool light-mode tones and minimal distractions in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeBqWkGpIV-jQYUJ9mJjVEMEjgrpf4vc3yMJ9GkyyDtzRrMBcyrIpEO2V_n7GQCdkxE6y_sngxzyTyCmIdrMD3meSLvOUi9e5agGMnsNVhRexQqSTTMa-VTBAF3mo9i3nHlLsWctjWQhxG_LMGnUPDNxQBLXHnQfJ-maLomNO4zNyTXQC6Gng5ZZ-0A5VndsXasfwlLhAMZQIPUTKEkTx21QkmrIoCIh-tWxys5O8gaym7CJ08H2n3vQ"/>
+<div class="absolute top-4 left-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label text-sm font-semibold text-on-surface">5.0</span>
+<span class="font-body text-xs text-on-surface-variant">/5.0</span>
+</div>
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface">Sport</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow bg-surface-container-lowest group-hover:bg-surface-bright transition-colors duration-300">
+<div class="mb-6">
+<h2 class="font-headline text-3xl text-primary mb-2 leading-tight">Porsche 911 GT3</h2>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label text-sm">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Miami, FL</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 mb-8 pt-6 border-t border-outline-variant/30">
+<div class="flex flex-col items-start">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">MPG</span>
+<span class="font-body text-lg font-semibold text-on-surface">15/22</span>
+</div>
+<div class="flex flex-col items-start border-l border-outline-variant/30 pl-4">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Top Speed</span>
+<span class="font-body text-lg font-semibold text-on-surface">199 mph</span>
+</div>
+<div class="flex flex-col items-start border-l border-outline-variant/30 pl-4">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Seats</span>
+<span class="font-body text-lg font-semibold text-on-surface">2</span>
+</div>
+</div>
+<div class="mt-auto">
+<button class="w-full py-4 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm uppercase tracking-widest hover:shadow-lg transition-all duration-300 group-hover:bg-primary-container">
+                            Reserve Now
+                        </button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="animate-fade-in-up stagger-3 group bg-surface-container-lowest rounded-xl flex flex-col relative transition-all duration-500 hover:-translate-y-2 border border-outline-variant/15 hover:border-primary/30 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_-10px_rgba(9,76,178,0.15)] overflow-hidden">
+<div class="h-64 md:h-72 w-full overflow-hidden relative bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="A luxurious metallic grey Range Rover SV Autobiography positioned gracefully in a bright, expansive desert landscape with pale sand and clear skies. The strong sunlight casts soft shadows, highlighting the vehicle's statuesque presence and aligning perfectly with a pristine, high-key editorial light-mode gallery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsnpgRLM8EfpuHztOX7Bv4fpmkKO1V9QWWNFjnODUKGIoe7U9ggO4TfsyziO2hH-NvpeGw0HECZAfxT3cu__WN7n_ASL3udcGUtcXLZdlT6sPlYI4vi3C1SNJxLcQTUXu1JDEVn-kWkscg9fPYKIMEGiUE5RzSGOY-nv2EOv9-eWG2JgDUzI7VnOkRg74XoS4MaNf9z8Ebcd9Ns31o0TUb9xV5T8ZyPY8N7Bs756IB4V44RFbfB39q2A"/>
+<div class="absolute top-4 left-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label text-sm font-semibold text-on-surface">4.8</span>
+<span class="font-body text-xs text-on-surface-variant">/5.0</span>
+</div>
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface">SUV</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow bg-surface-container-lowest group-hover:bg-surface-bright transition-colors duration-300">
+<div class="mb-6">
+<h2 class="font-headline text-3xl text-primary mb-2 leading-tight">Range Rover SV</h2>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label text-sm">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Aspen, CO</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 mb-8 pt-6 border-t border-outline-variant/30">
+<div class="flex flex-col items-start">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">MPG</span>
+<span class="font-body text-lg font-semibold text-on-surface">19/25</span>
+</div>
+<div class="flex flex-col items-start border-l border-outline-variant/30 pl-4">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Top Speed</span>
+<span class="font-body text-lg font-semibold text-on-surface">162 mph</span>
+</div>
+<div class="flex flex-col items-start border-l border-outline-variant/30 pl-4">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Seats</span>
+<span class="font-body text-lg font-semibold text-on-surface">5</span>
+</div>
+</div>
+<div class="mt-auto">
+<button class="w-full py-4 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm uppercase tracking-widest hover:shadow-lg transition-all duration-300 group-hover:bg-primary-container">
+                            Reserve Now
+                        </button>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="animate-fade-in-up stagger-4 group bg-surface-container-lowest rounded-xl flex flex-col relative transition-all duration-500 hover:-translate-y-2 border border-outline-variant/15 hover:border-primary/30 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_-10px_rgba(9,76,178,0.15)] overflow-hidden">
+<div class="h-64 md:h-72 w-full overflow-hidden relative bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="An immaculate gloss black Mercedes-Maybach S-Class parked in a spacious, sunlit minimalist courtyard featuring white marble flooring and subtle greenery. The brilliant daytime lighting accentuates the vehicle's chrome details, projecting a highly sophisticated, serene, and luxurious light-mode architectural style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgxbKcyBGsZBHGM3s0vGhX3Fhu1wwnwDasx3rKnKLZaQbySOHim2Aby6u6XWzpXrH1ydk1062pOcQ_82ph67hI9Lq671RlEgaETWHJ1um_JmbYxPFplE4yjrcWNUn2BJfFYio98TJc_5KLClgv1qoG9b85dnBgrMKnjLfC7Wlu3PfC9F7rKb9Sfo_Fe4SFNHeCcs7lHzCZqvJ4qFEDAuTVQmw1FRUG2d5bmgHwD3uoAm55SusqVcKNPg"/>
+<div class="absolute top-4 left-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label text-sm font-semibold text-on-surface">4.9</span>
+<span class="font-body text-xs text-on-surface-variant">/5.0</span>
+</div>
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface">Luxury</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow bg-surface-container-lowest group-hover:bg-surface-bright transition-colors duration-300">
+<div class="mb-6">
+<h2 class="font-headline text-3xl text-primary mb-2 leading-tight">Maybach S 680</h2>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label text-sm">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>New York, NY</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 mb-8 pt-6 border-t border-outline-variant/30">
+<div class="flex flex-col items-start">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">MPG</span>
+<span class="font-body text-lg font-semibold text-on-surface">12/20</span>
+</div>
+<div class="flex flex-col items-start border-l border-outline-variant/30 pl-4">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Top Speed</span>
+<span class="font-body text-lg font-semibold text-on-surface">130 mph</span>
+</div>
+<div class="flex flex-col items-start border-l border-outline-variant/30 pl-4">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Seats</span>
+<span class="font-body text-lg font-semibold text-on-surface">4</span>
+</div>
+</div>
+<div class="mt-auto">
+<button class="w-full py-4 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm uppercase tracking-widest hover:shadow-lg transition-all duration-300 group-hover:bg-primary-container">
+                            Reserve Now
+                        </button>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-dim dark:bg-surface-container-lowest text-on-surface-variant font-body text-sm italic font-headline text-xl text-primary w-full py-12 bg-surface-dim dark:bg-surface-container-high flat no shadows">
+<div class="flex flex-col items-center gap-6 px-8 border-t border-outline-variant/15 pt-12 max-w-[1920px] mx-auto w-full">
+<div class="font-headline text-2xl text-primary mb-4 font-bold">
+                Alexandria Drive
+            </div>
+<div class="flex flex-wrap justify-center gap-8 mb-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:underline transition-opacity duration-300 hover:opacity-80 not-italic font-label uppercase tracking-widest text-xs" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:underline transition-opacity duration-300 hover:opacity-80 not-italic font-label uppercase tracking-widest text-xs" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:underline transition-opacity duration-300 hover:opacity-80 not-italic font-label uppercase tracking-widest text-xs" href="#">Archival Records</a>
+</div>
+<p class="text-center text-on-surface-variant/80">
+                © 2024 Alexandria Drive. The Digital Curator of Premium Motion.
+            </p>
+</div>
+</footer>
+</body></html>

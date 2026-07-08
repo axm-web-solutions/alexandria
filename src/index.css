@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Alexandria Drive — shared design-system styles
+   Consolidated from every Stitch screen's inline <style> block.
+   ============================================================ */
+
+/* Base */
+body {
+  background-color: theme('colors.background');
+  color: theme('colors.on-background');
+}
+
+/* Material Symbols default axis + fill helpers (several screens use
+   different class names for the same "filled" effect) */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+.material-symbols-outlined.fill,
+.material-symbols-outlined.filled,
+.filled-icon {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* Ghost borders (no-line rule from DESIGN.md) */
+.ghost-border {
+  border: 1px solid rgba(195, 198, 213, 0.15);
+}
+.ghost-border:focus-within {
+  border-color: #094cb2;
+}
+
+/* Input ghost (vehicle editor) */
+.input-ghost {
+  border: 1px solid rgba(195, 198, 213, 0.15);
+  transition: border-color 0.2s;
+}
+.input-ghost:focus-within {
+  border-color: #094cb2;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Elevation through tones */
+.surface-shift-1 {
+  background-color: #ffffff;
+}
+.surface-shift-2 {
+  background-color: #f5f3f4;
+}
+.surface-shift-3 {
+  background-color: #e9e8e9;
+}
+
+/* Modal elevation */
+.modal-shadow {
+  box-shadow: 0 24px 40px -10px rgba(27, 28, 29, 0.06);
+}
+
+/* Editorial helpers */
+.editorial-spacing {
+  letter-spacing: -0.02em;
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+/* Hide scrollbar helpers (horizontal chip rows / mobile lists) */
+.no-scrollbar::-webkit-scrollbar,
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar,
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Premium custom scrollbar (admin/inventory desktop views) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: theme('colors.surface-variant');
+  border-radius: theme('borderRadius.full');
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.outline-variant');
+}
+
+/* Staggered animation delays (fleet gallery grid) */
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+.stagger-4 { animation-delay: 0.4s; opacity: 0; }
+.stagger-5 { animation-delay: 0.5s; opacity: 0; }
+.stagger-6 { animation-delay: 0.6s; opacity: 0; }
+
+/* Legacy fade-in-up used by the user dashboard (distinct keyframes name
+   so it doesn't clash with the Tailwind `animate-fade-in-up` utility) */
+.fade-in-up {
+  animation: fadeInUpLegacy 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+@keyframes fadeInUpLegacy {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Live map animations (admin control center) */
+.map-pulse {
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.data-update {
+  animation: flash-update 1s ease-out;
+}
+@keyframes flash-update {
+  0% {
+    background-color: rgba(9, 76, 178, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
+}

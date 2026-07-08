@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - Alexandria Drive</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Public+Sans:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#e9e8e9",
+                      "on-primary-fixed-variant": "#00419d",
+                      "surface-variant": "#e3e2e3",
+                      "on-tertiary-fixed": "#211b00",
+                      "inverse-surface": "#303031",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#606569",
+                      "on-tertiary-container": "#4a3f00",
+                      "tertiary-fixed-dim": "#dcc661",
+                      "tertiary": "#6d5e00",
+                      "primary-container": "#3366cc",
+                      "on-surface": "#1b1c1d",
+                      "on-primary-fixed": "#001946",
+                      "primary-fixed-dim": "#b1c5ff",
+                      "inverse-on-surface": "#f2f0f1",
+                      "surface-tint": "#2259bf",
+                      "surface-container-low": "#f5f3f4",
+                      "background": "#faf9fa",
+                      "surface-container-highest": "#e3e2e3",
+                      "primary-fixed": "#d9e2ff",
+                      "secondary-container": "#dfe3e8",
+                      "outline": "#737784",
+                      "error": "#ba1a1a",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed": "#dfe3e8",
+                      "secondary": "#5a5f63",
+                      "on-secondary-fixed-variant": "#42474b",
+                      "tertiary-fixed": "#f9e37a",
+                      "tertiary-container": "#bfab49",
+                      "surface-container": "#efedee",
+                      "surface-dim": "#dbdadb",
+                      "on-surface-variant": "#434653",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#c2c7cc",
+                      "on-background": "#1b1c1d",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#c3c6d5",
+                      "surface-bright": "#faf9fa",
+                      "on-tertiary-fixed-variant": "#524600",
+                      "on-primary-container": "#e7ebff",
+                      "inverse-primary": "#b1c5ff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface": "#faf9fa",
+                      "on-secondary-fixed": "#171c20",
+                      "primary": "#094cb2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Noto Serif"
+                      ],
+                      "display": [
+                              "Noto Serif"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Public Sans"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+      </script>
+<style>
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex">
+<!-- JSON: SideNavBar -->
+<nav class="h-screen w-72 left-0 top-0 fixed bg-surface-container-low dark:bg-surface-dim z-50">
+<div class="flex flex-col h-full py-8 space-y-2">
+<!-- Brand -->
+<div class="px-10 mb-8">
+<h1 class="font-headline text-lg font-black text-on-surface">Alexandria Drive</h1>
+<p class="font-label text-xs font-semibold text-on-surface-variant mt-1">Fleet Control • Global Operations</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 space-y-2">
+<!-- Dashboard (Active) -->
+<a class="bg-primary-container text-on-primary-container rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-transform hover:opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Dashboard</span>
+</a>
+<!-- Inventory -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200 text-primary dark:text-inverse-primary" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Inventory</span>
+</a>
+<!-- Rentals -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200 text-primary dark:text-inverse-primary" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Rentals</span>
+</a>
+<!-- Analytics -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200 text-primary dark:text-inverse-primary" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Analytics</span>
+</a>
+<!-- Settings -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all hover:translate-x-1 duration-200 text-primary dark:text-inverse-primary" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Settings</span>
+</a>
+</div>
+<!-- Footer Action -->
+<div class="px-6 mt-auto">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-semibold uppercase tracking-widest py-4 rounded-full hover:shadow-lg transition-all duration-300">
+                    Add New Vehicle
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="ml-72 flex-1 p-12 lg:p-16 max-w-7xl mx-auto">
+<!-- Top Bar: Greeting -->
+<header class="mb-12 flex justify-between items-end fade-in-up">
+<div>
+<p class="font-label text-sm text-tertiary mb-2 uppercase tracking-widest font-semibold">Client Portal</p>
+<h2 class="font-headline text-5xl text-on-surface leading-tight">Welcome back, Julian.</h2>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<button class="p-3 bg-surface-container rounded-full text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Primary Content -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Section 1: Current Rental (Hero Card) -->
+<section class="bg-surface-container rounded-3xl overflow-hidden flex flex-col md:flex-row fade-in-up delay-100">
+<div class="md:w-1/2 h-64 md:h-auto relative">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A cinematic, high-end editorial photograph of a sleek, dark metallic luxury sedan parked in a minimalist, architecturally stunning concrete driveway. The lighting is moody and dramatic, with soft, diffused highlights accentuating the car's curves against the brutalist architecture. The overall color palette relies on deep charcoal, slate greys, and stark whites, echoing a premium, scholarly automotive curatorship. The composition is asymmetrical, emphasizing the vehicle's elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBnMfKE9_afEf1Iv_V-OFJeXsWW3I6ExLesyLaiYYDng6Z4855nstJZ3RcnolHi4T9Ddt_V2i9RNL73N5xq70JVw75fF6B7NVRNXm6gD7DaXbJLcSFNC64xB9-DIDmfkQCPz4K5Ai51gUHzFtXFVgfrI0HLIYADeFJmryAkQ4MKeyPmBFUY3YxCGVjnU0hEIDhjoSeilKGjBfvrXAOyRaHdykTpLhuHHIFIDFvojkYLuN0hFZFAoeHBQ"/>
+</div>
+<div class="md:w-1/2 p-8 md:p-10 flex flex-col justify-between bg-surface-container">
+<div>
+<div class="inline-flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full mb-6">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Active Motor</span>
+</div>
+<h3 class="font-headline text-3xl mb-2 text-on-surface">Porsche 911 Carrera S</h3>
+<p class="font-body text-on-surface-variant mb-8 leading-relaxed">Currently stationed at the Alpine Retreat. Scheduled for return in 72 hours.</p>
+<div class="flex items-center gap-8 mb-8">
+<div>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-1">Return Date</p>
+<p class="font-body font-medium">Oct 24, 2024</p>
+</div>
+<div>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-1">Daily Rate</p>
+<p class="font-body font-medium">$450</p>
+</div>
+</div>
+</div>
+<button class="self-start px-8 py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full font-label text-sm uppercase tracking-widest hover:opacity-90 transition-opacity">
+                            Manage Reservation
+                        </button>
+</div>
+</section>
+<!-- Section 2: Rental History -->
+<section class="fade-in-up delay-200">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline text-2xl text-on-surface">Archival Records</h3>
+<a class="font-label text-sm text-primary hover:underline uppercase tracking-widest" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-4">
+<!-- History Item 1 -->
+<div class="bg-surface-container-low rounded-2xl p-6 flex items-center justify-between group hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 hidden sm:block">
+<img class="w-full h-full object-cover" data-alt="An elegant, close-up shot of the rear quarter panel of a vintage, pristine white classic sports car. The image focuses on the intricate details of the taillight and chrome accents, captured under soft, warm, diffused sunlight reminiscent of golden hour. The background is a beautifully blurred, out-of-focus lush green landscape, providing a stark, natural contrast to the mechanical perfection. The aesthetic is nostalgic yet refined, matching a premium rental archive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDdAvTh_jf1QvXBuqmukpPuJy3sRskPp7JggLs1LFPvjfhIC54p8s0EOJlTSTa9FmQVMaL9ajAKaH9hUUxr9-lVk9kpa7At2jBSpybW9WjjwtPJkgVNbyqdPRXnZBKXTSUJh1rugZwo5UuKwPhmJe5lYLz4xiFf_lMqY8lvLfzUHCgmGQ1cmTess8_PCYcmHxigAO6wFAG8F5ZFtuhcss1-0siivEeWPQ8Hbl45bs5aVpa9ct5DZXG4w"/>
+</div>
+<div>
+<h4 class="font-headline text-lg text-on-surface mb-1">Mercedes-Benz SL Pagoda</h4>
+<p class="font-body text-sm text-on-surface-variant">Sep 12 - Sep 15, 2024 • Coastal Route</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body font-medium text-on-surface mb-1">$1,200</p>
+<p class="font-label text-xs text-tertiary uppercase tracking-widest">Completed</p>
+</div>
+</div>
+<!-- History Item 2 -->
+<div class="bg-surface-container-low rounded-2xl p-6 flex items-center justify-between group hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 hidden sm:block bg-surface-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<h4 class="font-headline text-lg text-on-surface mb-1">Aston Martin DB11</h4>
+<p class="font-body text-sm text-on-surface-variant">Aug 05 - Aug 10, 2024 • City Center</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body font-medium text-on-surface mb-1">$2,450</p>
+<p class="font-label text-xs text-tertiary uppercase tracking-widest">Completed</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Profile & Secondary Info -->
+<div class="lg:col-span-4 flex flex-col gap-8">
+<!-- Section 3: Profile Info -->
+<section class="bg-surface-container rounded-3xl p-8 fade-in-up delay-300">
+<div class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full overflow-hidden mb-6 ring-4 ring-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="A sophisticated editorial portrait of a sharply dressed individual in a tailored dark grey suit, set against a pristine, soft white backdrop. The lighting is classic studio style, casting subtle, flattering shadows that highlight the subject's confident, understated expression. The color palette is minimal, focusing on monochromatic tones with a hint of warm, archival gold in the subtle accessories. The mood is professional, exclusive, and aligned with a high-end concierge service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqUucz0n9UyD5h1RLcc5BJ7j-A5Bo6zaodsTlJjqX9N4yXordeDreHVdM4e6Q5o-r_VW4EY19EpcqPpMTA7cUEAcNyVhpDyuq9REV-bs4U5liSTd35hc1xEjkA_CItcYDj9r73LxTqEkcC-mElPmTwFQCEB4XFdtFhipYRSnSpodHJ84eJalR1iGS-wWEDRi5r-q8xS0DyEU3HfVx854DQqvWbmHm4CKR3OCBjtf8_Iu8jhG7PjAj6TA"/>
+</div>
+<h3 class="font-headline text-2xl text-on-surface mb-1">Julian Vance</h3>
+<p class="font-body text-sm text-on-surface-variant mb-6">julian.vance@example.com</p>
+<div class="bg-tertiary/10 text-tertiary px-4 py-2 rounded-full inline-flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label text-xs uppercase tracking-widest font-bold">Curator Tier</span>
+</div>
+</div>
+<div class="space-y-4 border-t border-outline-variant/15 pt-6">
+<div class="flex justify-between items-center">
+<span class="font-body text-sm text-on-surface-variant">Total Miles Driven</span>
+<span class="font-body font-medium text-on-surface">4,209</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body text-sm text-on-surface-variant">Active Concierge</span>
+<span class="font-body font-medium text-on-surface">Elena R.</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body text-sm text-on-surface-variant">Payment Method</span>
+<span class="font-body font-medium text-on-surface">Amex •••• 1004</span>
+</div>
+</div>
+</section>
+<!-- Quick Action Widget -->
+<section class="bg-surface-container-highest rounded-3xl p-8 fade-in-up delay-300 relative overflow-hidden group cursor-pointer">
+<div class="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-colors"></div>
+<div class="relative z-10 flex flex-col items-start gap-4">
+<span class="material-symbols-outlined text-3xl text-primary">airport_shuttle</span>
+<h4 class="font-headline text-xl text-on-surface">Request Transfer</h4>
+<p class="font-body text-sm text-on-surface-variant">Arrange premium transport to your next curated vehicle.</p>
+<span class="font-label text-xs text-primary uppercase tracking-widest mt-2 group-hover:underline">Book Now →</span>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

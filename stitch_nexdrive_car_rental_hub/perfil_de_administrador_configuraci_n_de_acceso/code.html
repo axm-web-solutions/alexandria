@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fleet Control - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#094cb2",
+                        "on-primary-fixed": "#001946",
+                        "surface-tint": "#2259bf",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#211b00",
+                        "outline": "#737784",
+                        "on-surface-variant": "#434653",
+                        "on-secondary-container": "#606569",
+                        "surface-container-low": "#f5f3f4",
+                        "primary-container": "#3366cc",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#faf9fa",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "inverse-on-surface": "#f2f0f1",
+                        "outline-variant": "#c3c6d5",
+                        "on-background": "#1b1c1d",
+                        "surface-container-high": "#e9e8e9",
+                        "surface-variant": "#e3e2e3",
+                        "tertiary-fixed-dim": "#dcc661",
+                        "on-primary": "#ffffff",
+                        "surface": "#faf9fa",
+                        "tertiary-container": "#bfab49",
+                        "inverse-primary": "#b1c5ff",
+                        "on-tertiary-container": "#4a3f00",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-dim": "#dbdadb",
+                        "on-primary-container": "#e7ebff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e3e2e3",
+                        "secondary": "#5a5f63",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1c1d",
+                        "surface-container": "#efedee",
+                        "secondary-fixed": "#dfe3e8",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c2c7cc",
+                        "tertiary-fixed": "#f9e37a",
+                        "error-container": "#ffdad6",
+                        "background": "#faf9fa",
+                        "on-primary-fixed-variant": "#00419d",
+                        "on-tertiary-fixed-variant": "#524600",
+                        "tertiary": "#6d5e00",
+                        "inverse-surface": "#303031",
+                        "secondary-container": "#dfe3e8",
+                        "on-secondary-fixed-variant": "#42474b",
+                        "on-secondary-fixed": "#171c20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "display": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .ghost-border { outline: 1px solid rgba(195, 198, 213, 0.15); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Hidden on Mobile, Visible on md+) -->
+<nav class="bg-surface-container-low dark:bg-surface-dim h-screen w-72 left-0 top-0 fixed hidden md:flex flex-col py-8 space-y-2 z-50">
+<div class="px-8 mb-8 flex flex-col">
+<h1 class="font-headline text-lg font-black text-on-surface">Fleet Control</h1>
+<span class="font-label text-xs font-semibold text-on-surface-variant">Global Operations</span>
+</div>
+<div class="flex flex-col space-y-2 flex-grow">
+<!-- Inactive -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 hover:translate-x-1 duration-200 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined font-label text-xl">dashboard</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Dashboard</span>
+</a>
+<!-- Inactive -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 hover:translate-x-1 duration-200 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined font-label text-xl">directions_car</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Inventory</span>
+</a>
+<!-- Inactive -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 hover:translate-x-1 duration-200 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined font-label text-xl">receipt_long</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Rentals</span>
+</a>
+<!-- Inactive -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 hover:translate-x-1 duration-200 rounded-full mx-4 px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined font-label text-xl">query_stats</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Analytics</span>
+</a>
+<!-- Active -->
+<a class="bg-primary-container text-on-primary-container rounded-full mx-4 px-6 py-3 flex items-center gap-3 opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined font-label text-xl" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-semibold tracking-widest uppercase rounded-full py-3 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> Add New Vehicle
+             </button>
+</div>
+<div class="px-8 mt-6 flex items-center gap-3">
+<img alt="Admin Portrait" class="w-10 h-10 rounded-full object-cover ghost-border" data-alt="A professional headshot of a mature executive in a well-lit, modern corporate office setting. The executive wears a tailored dark blue suit with a subtle pattern. Lighting is soft, high-end editorial style, emphasizing trustworthiness and authority. High resolution, shallow depth of field with the office softly blurred in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlvssJfNxT6MTARlH2xbThoMUSM55D9OZBCcm6zXfq2EqKEVWNmc1BDJkNfWj_gKmF71zXBuIFIMFS6tFwOLBYWu3LB5eeMCG8vyZJNRIsxvV9pO2eC-EKTvdMVR-3S2CKie7hSLbhX-rAbrswoOzmuduR71snCVbLQIV9IuioQ1jz-m3M3zKSeL_H0GTLyU9a4bXvtRekjiu0_qXE8yut4sklym9RMpuWnc8O2oo8LYodnGd3uT6UEg"/>
+<div class="flex flex-col">
+<span class="font-label text-xs font-bold text-on-surface">E. Stirling</span>
+<span class="font-label text-[10px] text-primary uppercase tracking-wider">Global Admin</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow md:ml-72 flex flex-col w-full relative">
+<!-- Top App Bar (Mobile Only for Navigation, or just Header on Desktop) -->
+<header class="bg-surface-container-lowest/80 backdrop-blur-xl md:hidden sticky top-0 z-40 flex justify-between items-center px-6 py-4 border-b-0 ghost-border">
+<h1 class="font-headline text-2xl font-bold italic text-primary">Fleet Control</h1>
+<button class="text-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<div class="p-6 md:p-12 lg:p-16 max-w-[1600px] mx-auto w-full flex-grow space-y-12">
+<!-- Page Header -->
+<div class="flex flex-col gap-2">
+<h2 class="font-headline text-4xl lg:text-5xl text-on-surface tracking-tight">System Configuration</h2>
+<p class="font-body text-on-surface-variant max-w-2xl text-lg">Manage global fleet parameters, archival logs, and elevated access protocols.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 auto-rows-min">
+<!-- Admin Identity Card (Spans 8 cols) -->
+<section class="col-span-1 md:col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 lg:p-10 flex flex-col lg:flex-row gap-10 items-start ghost-border transition-all hover:bg-surface-bright">
+<div class="relative flex-shrink-0">
+<img alt="Profile Picture" class="w-32 h-32 lg:w-48 lg:h-48 rounded-full object-cover ghost-border" data-alt="A high-end editorial portrait of a sophisticated executive administrator. They are wearing a bespoke charcoal blazer. The lighting is dramatic yet soft, highlighting their focused expression against a minimalist light grey background. Professional, commanding presence, shot with a 85mm lens for flattering perspective." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW2j7gmALfk9Kmw5zpTIXAR24FQRP1GgQ_DMa-EnMfDPOjMwGXHOzprmYrMLGF5G6rixhLSqN1gOvEjzkVAqDJwn6Cca0MBUFyoeytkfnkat-QvQ3OVLxmxolklTzbck-mz98uGAGovNkqEpmIFOExg4KzZ66X8v1BAaXFX-xYFjEv43Efg2Rrb3nh5k9uCvodacF2hZ2T53DpbpdUdKsiS_qJGyH92nQUXZ1wi9NahTBwmnbPgocp9w"/>
+<div class="absolute bottom-0 right-0 bg-tertiary-container text-on-tertiary-container p-2 rounded-full border-4 border-surface-container-lowest flex items-center justify-center" title="Global Admin Badge">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex flex-col flex-grow gap-6 w-full">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h3 class="font-headline text-3xl text-on-surface">Elias Stirling</h3>
+<span class="bg-tertiary text-on-tertiary font-label text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm">Global Admin</span>
+</div>
+<p class="font-body text-on-surface-variant text-sm">elias.stirling@alexandriadrive.com • ID: AD-EXEC-001</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-outline-variant/15">
+<div class="flex flex-col gap-1">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-widest">Department</span>
+<span class="font-body text-on-surface font-medium">Curation &amp; Fleet Strategy</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-widest">Security Clearance</span>
+<span class="font-body text-on-surface font-medium">Level 5 (Unrestricted)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-widest">Last Login</span>
+<span class="font-body text-on-surface font-medium">Today, 08:42 AM GMT</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-widest">2FA Status</span>
+<span class="font-body text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">shield_lock</span> Active
+                                </span>
+</div>
+</div>
+<div class="mt-2 flex gap-4">
+<button class="bg-surface-container-high text-primary font-label text-xs uppercase tracking-widest px-6 py-3 rounded-lg hover:bg-surface-variant transition-colors flex items-center gap-2">
+                                Edit Identity
+                            </button>
+</div>
+</div>
+</section>
+<!-- Quick Stats / System Status (Spans 4 cols) -->
+<section class="col-span-1 md:col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-primary text-on-primary rounded-xl p-8 flex flex-col justify-between h-full relative overflow-hidden ghost-border">
+<!-- Abstract decorative element -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-container rounded-full opacity-50 blur-2xl"></div>
+<div class="relative z-10 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-on-primary-container mb-2">
+<span class="material-symbols-outlined">dns</span>
+<span class="font-label text-xs uppercase tracking-widest">System Status</span>
+</div>
+<h3 class="font-headline text-3xl font-bold">Optimal</h3>
+<p class="font-body text-sm text-primary-fixed-dim">All regional nodes responding within 12ms. No active alerts.</p>
+</div>
+<div class="relative z-10 mt-8">
+<button class="text-on-primary font-label text-xs uppercase tracking-widest hover:underline flex items-center gap-1">
+                                View Topology <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 flex items-center justify-between ghost-border hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">group</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body text-xl font-bold text-on-surface">24</span>
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Active Admins</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</section>
+<!-- System Preferences (Spans 6 cols) -->
+<section class="col-span-1 md:col-span-6 bg-surface-container-lowest rounded-xl p-8 ghost-border">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary text-2xl">tune</span>
+<h3 class="font-headline text-2xl text-on-surface">Preferences</h3>
+</div>
+<div class="space-y-6">
+<!-- Toggle Item -->
+<div class="flex items-center justify-between group">
+<div class="flex flex-col gap-1">
+<span class="font-body font-medium text-on-surface">Archival Mode</span>
+<span class="font-body text-sm text-on-surface-variant">Automatically store inactive vehicle records.</span>
+</div>
+<button aria-pressed="true" class="w-12 h-6 bg-primary rounded-full relative flex items-center px-1 transition-colors">
+<span class="w-4 h-4 bg-on-primary rounded-full transform translate-x-6 transition-transform"></span>
+</button>
+</div>
+<div class="w-full h-[1px] bg-outline-variant/15"></div>
+<!-- Toggle Item -->
+<div class="flex items-center justify-between group">
+<div class="flex flex-col gap-1">
+<span class="font-body font-medium text-on-surface">Executive Summaries</span>
+<span class="font-body text-sm text-on-surface-variant">Receive daily digest of fleet movements.</span>
+</div>
+<button aria-pressed="false" class="w-12 h-6 bg-surface-container-highest rounded-full relative flex items-center px-1 transition-colors">
+<span class="w-4 h-4 bg-outline rounded-full transform translate-x-0 transition-transform"></span>
+</button>
+</div>
+<div class="w-full h-[1px] bg-outline-variant/15"></div>
+<!-- Select Item -->
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Default Regional View</label>
+<select class="w-full bg-surface-bright border-outline-variant/30 text-on-surface font-body text-sm rounded-lg focus:ring-primary focus:border-primary transition-colors py-3">
+<option>North America (NA-East)</option>
+<option>Europe (EU-Central)</option>
+<option>Asia Pacific (AP-South)</option>
+<option>Global (All Regions)</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Activity Log (Spans 6 cols) -->
+<section class="col-span-1 md:col-span-6 bg-surface-container-lowest rounded-xl p-8 ghost-border flex flex-col">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">history</span>
+<h3 class="font-headline text-2xl text-on-surface">Audit Log</h3>
+</div>
+<button class="text-primary font-label text-xs uppercase tracking-widest hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-6 flex-grow">
+<!-- Log Entry -->
+<div class="flex gap-4 items-start">
+<div class="w-2 h-2 mt-2 rounded-full bg-primary flex-shrink-0"></div>
+<div class="flex flex-col gap-1">
+<p class="font-body text-sm text-on-surface">Modified acquisition status for <span class="font-semibold">Aston Martin DB11 (VIN..892)</span></p>
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">Today, 10:24 AM • IP: 192.168.1.1</span>
+</div>
+</div>
+<!-- Log Entry -->
+<div class="flex gap-4 items-start">
+<div class="w-2 h-2 mt-2 rounded-full bg-outline-variant flex-shrink-0"></div>
+<div class="flex flex-col gap-1">
+<p class="font-body text-sm text-on-surface">Approved rental contract <span class="font-semibold">#RC-9902</span></p>
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">Yesterday, 14:15 PM • IP: 192.168.1.1</span>
+</div>
+</div>
+<!-- Log Entry -->
+<div class="flex gap-4 items-start">
+<div class="w-2 h-2 mt-2 rounded-full bg-error flex-shrink-0"></div>
+<div class="flex flex-col gap-1">
+<p class="font-body text-sm text-on-surface">Failed authentication attempt</p>
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">Oct 12, 09:00 AM • IP: Unknown</span>
+</div>
+</div>
+<!-- Log Entry -->
+<div class="flex gap-4 items-start">
+<div class="w-2 h-2 mt-2 rounded-full bg-outline-variant flex-shrink-0"></div>
+<div class="flex flex-col gap-1">
+<p class="font-body text-sm text-on-surface">System parameters updated</p>
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">Oct 10, 16:45 PM • Automated</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-dim dark:bg-surface-container-highest flex flex-col items-center gap-6 px-8 mt-auto border-t border-outline-variant/15">
+<h2 class="font-headline text-xl text-primary">Alexandria Drive</h2>
+<div class="flex gap-6 font-body text-sm italic text-on-surface-variant">
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:underline" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:underline" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:underline" href="#">Archival Records</a>
+</div>
+<p class="font-body text-sm italic text-on-surface-variant">© 2024 Alexandria Drive. The Digital Curator of Premium Motion.</p>
+</footer>
+</main>
+</body></html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alexandria Drive - Login</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Public+Sans:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b1c5ff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#c2c7cc",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-dim": "#dbdadb",
+                        "surface-variant": "#e3e2e3",
+                        "background": "#faf9fa",
+                        "surface-container-low": "#f5f3f4",
+                        "tertiary-fixed-dim": "#dcc661",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#dfe3e8",
+                        "on-tertiary-container": "#4a3f00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#434653",
+                        "on-tertiary-fixed-variant": "#524600",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#6d5e00",
+                        "on-surface": "#1b1c1d",
+                        "on-secondary-fixed-variant": "#42474b",
+                        "secondary-container": "#dfe3e8",
+                        "primary": "#094cb2",
+                        "on-primary-fixed": "#001946",
+                        "on-secondary-fixed": "#171c20",
+                        "inverse-on-surface": "#f2f0f1",
+                        "surface-bright": "#faf9fa",
+                        "primary-container": "#3366cc",
+                        "surface-tint": "#2259bf",
+                        "surface-container-high": "#e9e8e9",
+                        "surface-container": "#efedee",
+                        "on-primary-container": "#e7ebff",
+                        "inverse-primary": "#b1c5ff",
+                        "inverse-surface": "#303031",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c6d5",
+                        "outline": "#737784",
+                        "on-tertiary-fixed": "#211b00",
+                        "on-primary-fixed-variant": "#00419d",
+                        "on-secondary-container": "#606569",
+                        "secondary": "#5a5f63",
+                        "tertiary-fixed": "#f9e37a",
+                        "surface": "#faf9fa",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-background": "#1b1c1d",
+                        "tertiary-container": "#bfab49",
+                        "surface-container-highest": "#e3e2e3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Noto Serif", "serif"],
+                        "display": ["Noto Serif", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    },
+                    "fontSize": {}
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom ghost border style per guidelines */
+        .ghost-border {
+            border: 1px solid rgba(195, 198, 213, 0.25); /* outline-variant at ~25% for slight visibility */
+        }
+        .ghost-border:focus-within {
+            border-color: #094cb2; /* primary */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- Hero Image Section -->
+<div class="relative w-full h-[371px] shrink-0 overflow-hidden rounded-b-[2rem]">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A highly detailed, macro photograph of a luxury sports car interior dashboard. The focus is on pristine stitched beige leather and brushed aluminum accents. Natural, soft daylight streams in, creating a clean, bright, light-mode aesthetic consistent with high-end editorial curation. The mood is minimalist, premium, and refined." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqFW5zIxOqKZCX1EcZ_Uu8b21EjheRmPXjmoMzPiTisESkdGfENelv-sCi0Sepo6HCuAHNWkKqIewP8uhMZAyyiFyPR0W2pmOVgHCw_L1U_74saJiE9oRKYWDqE9gwkSuoCQvh74rovuvo6s8VFECdTzdLJOGJzmv1TTlesSNx5cPXh3_UtRbCTaUOdl22idr_s25iJc8LKEMegWm9AA-QJLbt6V7EjsSoJosULcMVfRMkLzCsd2euTg"/>
+<!-- Subtle gradient overlay for text legibility if needed, keeping it very light -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent"></div>
+</div>
+<!-- Content Section -->
+<main class="flex-1 flex flex-col px-8 pt-10 pb-12 w-full max-w-md mx-auto">
+<!-- Brand Header -->
+<header class="mb-10 text-center">
+<h1 class="font-headline text-4xl font-medium tracking-tight text-on-surface mb-2">
+                Alexandria Drive
+            </h1>
+<p class="font-body text-on-surface-variant text-sm">
+                Curate your digital journey.
+            </p>
+</header>
+<!-- Login Form -->
+<form class="flex flex-col gap-5" onsubmit="event.preventDefault();">
+<div class="relative">
+<label class="sr-only" for="email">Email Address</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body px-4 py-3.5 rounded-lg ghost-border focus:ring-1 focus:ring-primary focus:outline-none transition-colors placeholder:text-on-surface-variant/50" id="email" placeholder="Email Address" type="email"/>
+</div>
+<div class="relative">
+<label class="sr-only" for="password">Password</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body px-4 py-3.5 rounded-lg ghost-border focus:ring-1 focus:ring-primary focus:outline-none transition-colors placeholder:text-on-surface-variant/50" id="password" placeholder="Password" type="password"/>
+</div>
+<div class="flex justify-end mt-[-8px] mb-2">
+<a class="font-body text-xs text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">
+                    Forgot Password?
+                </a>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-body font-medium py-4 rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform shadow-sm" type="submit">
+                Sign In
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+</form>
+<!-- Social Login & Footer -->
+<div class="mt-10 pt-8 border-t border-surface-variant flex flex-col gap-4">
+<!-- Secondary Buttons -->
+<button class="w-full bg-surface-container-high text-on-surface font-body text-sm font-medium py-3.5 rounded-lg flex items-center justify-center gap-3 hover:bg-surface-variant transition-colors active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[1.25rem]">mail</span>
+                Continue with Google
+            </button>
+<button class="w-full bg-surface-container-high text-on-surface font-body text-sm font-medium py-3.5 rounded-lg flex items-center justify-center gap-3 hover:bg-surface-variant transition-colors active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[1.25rem]">apps</span>
+                Continue with Apple
+            </button>
+<!-- Tertiary Action -->
+<div class="mt-8 text-center">
+<a class="font-body text-sm text-on-surface-variant hover:text-primary transition-colors group" href="#">
+                    No account yet? 
+                    <span class="font-medium text-primary group-hover:underline underline-offset-4 decoration-primary/50">Request Access</span>
+</a>
+</div>
+</div>
+</main>
+</body></html>

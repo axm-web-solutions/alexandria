@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Flota - Alexandria Drive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#6d5e00",
+                    "primary": "#094cb2",
+                    "inverse-primary": "#b1c5ff",
+                    "surface-container": "#efedee",
+                    "surface-container-high": "#e9e8e9",
+                    "inverse-on-surface": "#f2f0f1",
+                    "background": "#faf9fa",
+                    "on-background": "#1b1c1d",
+                    "surface-container-low": "#f5f3f4",
+                    "secondary-container": "#dfe3e8",
+                    "on-secondary-container": "#606569",
+                    "primary-fixed": "#d9e2ff",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#3366cc",
+                    "on-secondary-fixed": "#171c20",
+                    "on-tertiary-fixed-variant": "#524600",
+                    "on-primary-container": "#e7ebff",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#dbdadb",
+                    "on-tertiary-fixed": "#211b00",
+                    "secondary-fixed-dim": "#c2c7cc",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#bfab49",
+                    "outline-variant": "#c3c6d5",
+                    "on-primary-fixed-variant": "#00419d",
+                    "outline": "#737784",
+                    "on-primary-fixed": "#001946",
+                    "on-secondary-fixed-variant": "#42474b",
+                    "error-container": "#ffdad6",
+                    "secondary": "#5a5f63",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#2259bf",
+                    "on-surface": "#1b1c1d",
+                    "inverse-surface": "#303031",
+                    "surface-bright": "#faf9fa",
+                    "tertiary-fixed-dim": "#dcc661",
+                    "primary-fixed-dim": "#b1c5ff",
+                    "tertiary-fixed": "#f9e37a",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#434653",
+                    "surface-variant": "#e3e2e3",
+                    "surface": "#faf9fa",
+                    "secondary-fixed": "#dfe3e8",
+                    "surface-container-highest": "#e3e2e3",
+                    "on-tertiary-container": "#4a3f00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": [
+                            "Noto Serif"
+                    ],
+                    "display": [
+                            "Noto Serif"
+                    ],
+                    "body": [
+                            "Inter"
+                    ],
+                    "label": [
+                            "Public Sans"
+                    ]
+            },
+            "fontSize": {}
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body h-full flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-lowest/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_40px_60px_-15px_rgba(27,28,29,0.06)] bg-surface-container-lowest transition-all">
+<div class="flex justify-between items-center px-12 py-6 w-full max-w-[1920px] mx-auto">
+<div class="font-headline text-2xl font-bold italic text-primary">
+                Alexandria Drive
+            </div>
+<!-- Web Nav -->
+<div class="hidden md:flex items-center gap-8 font-label tracking-widest uppercase text-sm">
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors" href="#">
+                    Gallery
+                </a>
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors" href="#">
+                    My Rentals
+                </a>
+<a class="text-primary border-b-2 border-primary pb-1 active:scale-95 transition-transform" href="#">
+                    Fleet Management
+                </a>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<button class="hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-[1920px] w-full mx-auto px-6 md:px-12 py-12 flex flex-col lg:flex-row gap-12">
+<!-- Timeline Section -->
+<section class="lg:w-2/3 flex flex-col gap-10">
+<header>
+<h1 class="font-headline text-4xl md:text-5xl font-bold text-on-surface leading-tight mb-2">
+                    Gestión de Flota
+                </h1>
+<p class="font-body text-on-surface-variant text-lg">
+                    Supervisa y gestiona tus alquileres actuales y futuros con precisión.
+                </p>
+</header>
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col gap-8 shadow-sm">
+<div class="flex justify-between items-center pb-6">
+<h2 class="font-headline text-2xl font-semibold">Alquileres Activos</h2>
+<button class="font-label text-sm font-semibold tracking-widest uppercase text-primary hover:underline">
+                        Ver Todos
+                    </button>
+</div>
+<!-- Active Rental Card (Glassmorphism inspired layout within solid container) -->
+<div class="flex flex-col md:flex-row gap-8 items-stretch bg-surface-container-low rounded-lg overflow-hidden">
+<div class="md:w-2/5 relative min-h-[250px]">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A sleek, dark gray luxury sedan parked on a clean, modern city street during golden hour. The car is gleaming, high-end editorial photography style, with soft natural light reflecting off its polished surface. The background is slightly out of focus, emphasizing the vehicle's elegant lines and premium feel. Shot with a subtle high-key aesthetic to match a sophisticated digital platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDldAnlmHebMYRvit0IpKrcKMZKgyyalUt75Cv8d0489OX75HfETNW-u9-38qTlfEJCsU2GzyQ7KkZJ2MrstmVmYKhEiv1ChBKhH3BVmuRJkup37MJRpKESPF_b-QKuLYDrnGJw6T3qqwGBy4nVNBwTLOCWtl1NKPpug-CH0Lfrp82ae7XMNSccwYSMTNZL4QUyHBquHyVpW3ptoHwnpPzmAFLWulC9IzbB44X4DrrLRlVq6Fac5fhAbg"/>
+</div>
+<div class="md:w-3/5 p-8 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-2xl font-bold">2024 Aston Martin DB12</h3>
+<p class="font-body text-on-surface-variant">Matrícula: LXR-992</p>
+</div>
+<span class="bg-primary/10 text-primary font-label text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                                    En Curso
+                                </span>
+</div>
+<div class="grid grid-cols-2 gap-6 mt-6">
+<div>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-1">Recogida</p>
+<p class="font-body font-medium">12 Oct 2024, 09:00</p>
+<p class="font-body text-sm text-on-surface-variant">Madrid, Centro</p>
+</div>
+<div>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-1">Devolución</p>
+<p class="font-body font-medium">18 Oct 2024, 18:00</p>
+<p class="font-body text-sm text-on-surface-variant">Madrid, Aeropuerto</p>
+</div>
+</div>
+</div>
+<div class="flex gap-4 mt-8">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm font-semibold tracking-widest uppercase px-6 py-3 rounded-lg hover:shadow-lg transition-all">
+                                Gestionar
+                            </button>
+<button class="bg-surface-container-high text-primary font-label text-sm font-semibold tracking-widest uppercase px-6 py-3 rounded-lg hover:bg-surface-container-highest transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">shield</span>
+                                Añadir Seguro
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Rentals -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col gap-8 shadow-sm">
+<h2 class="font-headline text-2xl font-semibold">Próximos Alquileres</h2>
+<!-- Upcoming Card -->
+<div class="flex flex-col md:flex-row gap-6 p-6 rounded-lg bg-surface hover:bg-surface-container-low transition-colors group cursor-pointer border border-outline-variant/15">
+<div class="w-full md:w-32 h-24 rounded-lg overflow-hidden shrink-0 relative">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A pristine white luxury SUV parked on a gravel driveway in front of a modern minimalist villa. Bright, daylight lighting emphasizing the vehicle's robust yet elegant design. The scene conveys a sense of high-end travel and exclusivity, fitting an editorial style digital platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-QHA0Ev2wNnTClviHhftSE7m4IMLCzbD5x_sOxn8QSQk44Yv7FMzp3snLkO8kzBh_7-4vKquxSAnd7FL9nUCxBDGbxqRYui1b9Ur98GIEYBhXrh9cBBWvUooYVvz-w8UGZBE3__80vlezXDW8ch_UZAj6NC_3a9pOaDSmWp-AtLtoqlBcM_cV9ctsWcgnE6OYwUja713Uk1Bw3JaH5jRsjjBp844WXphgrBpYgLFDEtDC4ZtFhQqV5g"/>
+</div>
+<div class="flex-grow flex flex-col justify-center">
+<h3 class="font-headline text-xl font-bold">2024 Range Rover Vogue</h3>
+<p class="font-body text-sm text-on-surface-variant mt-1">22 Nov 2024 - 28 Nov 2024</p>
+</div>
+<div class="flex items-center gap-4 justify-end">
+<button class="text-primary font-label text-sm font-semibold tracking-widest uppercase hover:underline opacity-0 group-hover:opacity-100 transition-opacity">
+                             Modificar
+                         </button>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Actions & Stats -->
+<aside class="lg:w-1/3 flex flex-col gap-8">
+<!-- Analytics Bento Box -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col gap-6">
+<h3 class="font-headline text-xl font-semibold">Resumen de Flota</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-6 rounded-lg">
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-2">Total Días</p>
+<p class="font-headline text-3xl font-bold text-primary">42</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg">
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-2">Próximos</p>
+<p class="font-headline text-3xl font-bold text-primary">3</p>
+</div>
+</div>
+<button class="w-full bg-surface-container-high text-on-surface font-label text-sm font-semibold tracking-widest uppercase px-6 py-4 rounded-lg hover:bg-surface-container-highest transition-colors flex justify-center items-center gap-2 mt-2">
+<span class="material-symbols-outlined">download</span>
+                    Descargar Historial
+                </button>
+</div>
+<!-- Calendar Widget Placeholder -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline text-xl font-semibold">Octubre 2024</h3>
+<div class="flex gap-2">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<!-- Simple structural representation of calendar -->
+<div class="grid grid-cols-7 gap-1 text-center font-label text-xs">
+<div class="text-on-surface-variant py-2">L</div><div class="text-on-surface-variant py-2">M</div><div class="text-on-surface-variant py-2">X</div><div class="text-on-surface-variant py-2">J</div><div class="text-on-surface-variant py-2">V</div><div class="text-on-surface-variant py-2">S</div><div class="text-on-surface-variant py-2">D</div>
+<!-- Empty -->
+<div></div><div></div>
+<!-- Days -->
+<div class="py-2">1</div><div class="py-2">2</div><div class="py-2">3</div><div class="py-2">4</div><div class="py-2">5</div><div class="py-2">6</div>
+<div class="py-2">7</div><div class="py-2">8</div><div class="py-2">9</div><div class="py-2">10</div><div class="py-2">11</div>
+<div class="py-2 bg-primary text-on-primary rounded-full">12</div>
+<div class="py-2 bg-primary/20 text-primary">13</div><div class="py-2 bg-primary/20 text-primary">14</div>
+<div class="py-2 bg-primary/20 text-primary">15</div><div class="py-2 bg-primary/20 text-primary">16</div><div class="py-2 bg-primary/20 text-primary">17</div>
+<div class="py-2 bg-primary text-on-primary rounded-full">18</div>
+<div class="py-2">19</div><div class="py-2">20</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim mt-auto w-full py-12 flex flex-col items-center gap-6 px-8 border-t border-outline-variant/15 transition-opacity duration-300 hover:opacity-80">
+<div class="font-headline text-xl text-primary">
+            Alexandria Drive
+        </div>
+<div class="flex gap-6 font-body text-sm italic text-on-surface-variant">
+<a class="hover:text-primary transition-colors hover:underline" href="#">
+                Terms of Service
+            </a>
+<a class="hover:text-primary transition-colors hover:underline" href="#">
+                Privacy Policy
+            </a>
+<a class="hover:text-primary transition-colors hover:underline" href="#">
+                Archival Records
+            </a>
+</div>
+<div class="font-body text-sm italic text-on-surface-variant">
+            © 2024 Alexandria Drive. The Digital Curator of Premium Motion.
+        </div>
+</footer>
+</body></html>
